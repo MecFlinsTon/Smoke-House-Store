@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tabacaria Smoke House - Projeto acadêmico de carrinho de compras" />
+  <title>Smoke House | Tabacaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="cabecalho">
+    <a class="logo" href="#inicio" aria-label="Ir para o início">
+      <span class="logo-icone">♨</span>
+      <span>SMOKE <strong>HOUSE</strong></span>
+    </a>
+
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#inicio">Início</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+
+    <div class="pesquisa">
+  <input
+    type="search"
+    id="pesquisa"
+    placeholder="🔍 Pesquise um produto..."
+    autocomplete="off"
+  />
+</div>
+
+    <button class="botao-carrinho" id="abrirCarrinho" type="button" aria-label="Abrir carrinho">
+      🛒 Carrinho
+      <span id="contadorCarrinho">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="banner" id="inicio">
+      <div class="banner-conteudo">
+        <p class="destaque">PROJETO ACADÊMICO</p>
+        <h1>ESTILO, QUALIDADE<br />E <span>ATITUDE</span></h1>
+        <p>
+          Encontre acessórios selecionados para sua tabacaria. Adicione os produtos ao carrinho,
+          altere quantidades e finalize sua compra de forma simples.
+        </p>
+        <a class="botao-principal" href="#produtos">VER PRODUTOS</a>
+      </div>
+    </section>
+
+    <section class="secao-produtos" id="produtos">
+      <div class="titulo-secao">
+        <p>NOSSA SELEÇÃO</p>
+        <h2>PRODUTOS EM DESTAQUE</h2>
+      </div>
+
+      <div class="grade-produtos" id="listaProdutos"></div>
+    </section>
+
+    <section class="sobre" id="sobre">
+      <div>
+        <p class="destaque">SOBRE A LOJA</p>
+        <h2>SMOKE HOUSE</h2>
+      </div>
+      <p>
+        A Smoke House é uma loja fictícia criada para a Avaliação Parcial 2. O projeto demonstra
+        manipulação do DOM, carrinho de compras, LocalStorage, alertas toast, cálculo de valores e
+        responsividade para dispositivos móveis.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <h3>Smoke <span>House</span></h3>
+
+    <p>📍 Maricá - RJ</p>
+    <p>☎ (21) 99999-9999</p>
+
+    <div class="footer-redes">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">WhatsApp</a>
+    </div>
+
+    <p class="footer-copy">
+        © 2026 Smoke House - Projeto academico.
+    </p>
+</footer>
+
+  <div class="fundo-modal" id="fundoModal"></div>
+
+  <aside class="painel-carrinho" id="painelCarrinho" aria-hidden="true" aria-label="Carrinho de compras">
+    <div class="carrinho-topo">
+      <div>
+        <p>SEUS PRODUTOS</p>
+        <h2>CARRINHO</h2>
+      </div>
+      <button id="fecharCarrinho" class="botao-fechar" type="button" aria-label="Fechar carrinho">×</button>
+    </div>
+
+    <div id="itensCarrinho" class="itens-carrinho"></div>
+
+    <div class="carrinho-rodape">
+      <div class="opcao-entrega">
+        <label for="tipoEntrega">Tipo de entrega</label>
+
+        <select id="tipoEntrega">
+            <option value="0">🏪 Retirar na loja (Grátis)</option>
+            <option value="15">🚚 Entrega - R$ 15,00</option>
+        </select>
+    </div>
+    
+      <div class="linha-total">
+        <span>Total</span>
+        <strong id="valorTotal">R$ 0,00</strong>
+      </div>
+      <button id="finalizarCompra" class="botao-finalizar" type="button">FINALIZAR A COMPRA</button>
+      <button id="limparCarrinho" class="botao-limpar" type="button">Limpar carrinho</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span>✓</span>
+    <p id="mensagemToast">Produto adicionado ao carrinho!</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
